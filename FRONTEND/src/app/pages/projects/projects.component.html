@@ -1,0 +1,106 @@
+<h1>
+  Gestión de Proyectos
+</h1>
+
+<mat-card>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="guardar()"
+>
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Nombre
+  </mat-label>
+
+  <input
+    matInput
+    formControlName="nombre"
+  >
+
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Descripción
+  </mat-label>
+
+  <textarea
+    matInput
+    formControlName="descripcion"
+  ></textarea>
+
+</mat-form-field>
+
+<button
+  mat-raised-button
+  color="primary"
+  type="submit"
+>
+
+{{ editando ? 'Actualizar' : 'Guardar' }}
+
+</button>
+
+<button
+  *ngIf="editando"
+  mat-raised-button
+  color="warn"
+  type="button"
+  (click)="cancelar()"
+>
+
+Cancelar
+
+</button>
+
+</form>
+
+</mat-card>
+
+<br>
+
+<div
+  *ngFor="let project of projects"
+>
+
+<mat-card>
+
+<h2>
+  {{ project.nombre }}
+</h2>
+
+<p>
+  {{ project.descripcion }}
+</p>
+
+<div class="actions">
+
+<button
+  mat-raised-button
+  color="accent"
+  (click)="editar(project)"
+>
+
+Editar
+
+</button>
+
+<button
+  mat-raised-button
+  color="warn"
+  (click)="eliminar(project.id)"
+>
+
+Eliminar
+
+</button>
+
+</div>
+
+</mat-card>
+
+</div>

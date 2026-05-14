@@ -1,0 +1,44 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+html,
+body {
+
+  height: 100%;
+
+  margin: 0;
+
+  font-family:
+    Roboto,
+    Arial,
+    sans-serif;
+
+}
+
+body {
+
+  background-color: #f0f2f5;
+
+}
+
+mat-card {
+
+  background: #ffffff;
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.1);
+
+}
+
+button {
+
+  margin-top: 1rem;
+
+}
+
+.container {
+
+  padding: 20px;
+
+}

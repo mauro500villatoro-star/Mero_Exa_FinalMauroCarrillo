@@ -1,0 +1,19 @@
+.spacer {
+
+  flex: 1 1 auto;
+
+}
+
+.container {
+
+  padding: 20px;
+
+}
+
+mat-toolbar {
+
+  display: flex;
+
+  gap: 10px;
+
+}

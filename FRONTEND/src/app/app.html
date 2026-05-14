@@ -1,0 +1,36 @@
+<mat-toolbar color="primary">
+
+  <span>
+    TaskFlow
+  </span>
+
+  <span class="spacer"></span>
+
+  <button
+    mat-raised-button
+    color="accent"
+    routerLink="/projects"
+  >
+
+    Proyectos
+
+  </button>
+
+  <button
+    mat-raised-button
+    color="warn"
+    routerLink="/tasks"
+  >
+
+    Tareas
+
+  </button>
+
+</mat-toolbar>
+
+<div class="container">
+
+  <router-outlet>
+  </router-outlet>
+
+</div>

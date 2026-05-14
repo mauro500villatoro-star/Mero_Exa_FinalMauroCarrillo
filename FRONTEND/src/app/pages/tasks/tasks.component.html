@@ -1,0 +1,211 @@
+<h1>
+  Gestión de Tareas
+</h1>
+
+<mat-card>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="guardar()"
+>
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Título
+  </mat-label>
+
+  <input
+    matInput
+    formControlName="titulo"
+  >
+
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Descripción
+  </mat-label>
+
+  <textarea
+    matInput
+    formControlName="descripcion"
+  ></textarea>
+
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Estado
+  </mat-label>
+
+  <mat-select
+    formControlName="estado"
+  >
+
+    <mat-option value="pendiente">
+      Pendiente
+    </mat-option>
+
+    <mat-option value="en progreso">
+      En progreso
+    </mat-option>
+
+    <mat-option value="completada">
+      Completada
+    </mat-option>
+
+  </mat-select>
+
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Proyecto
+  </mat-label>
+
+  <mat-select
+    formControlName="projectId"
+  >
+
+    <mat-option
+      *ngFor="let project of projects"
+      [value]="project.id"
+    >
+
+      {{ project.nombre }}
+
+    </mat-option>
+
+  </mat-select>
+
+</mat-form-field>
+
+<button
+  mat-raised-button
+  color="primary"
+  type="submit"
+>
+
+{{ editando ? 'Actualizar' : 'Guardar' }}
+
+</button>
+
+<button
+  *ngIf="editando"
+  mat-raised-button
+  color="warn"
+  type="button"
+  (click)="cancelar()"
+>
+
+Cancelar
+
+</button>
+
+</form>
+
+</mat-card>
+
+<br>
+
+<div class="buttons">
+
+<button
+  mat-raised-button
+  color="primary"
+  (click)="filtrar('pendiente')"
+>
+
+Pendientes
+
+</button>
+
+<button
+  mat-raised-button
+  color="accent"
+  (click)="filtrar('en progreso')"
+>
+
+En progreso
+
+</button>
+
+<button
+  mat-raised-button
+  color="warn"
+  (click)="filtrar('completada')"
+>
+
+Completadas
+
+</button>
+
+<button
+  mat-raised-button
+  (click)="cargarTasks()"
+>
+
+Todas
+
+</button>
+
+</div>
+
+<br>
+
+<div
+  *ngFor="let task of tasks"
+>
+
+<mat-card class="task-card">
+
+<h2>
+  {{ task.titulo }}
+</h2>
+
+<p>
+  {{ task.descripcion }}
+</p>
+
+<p>
+  Estado:
+  {{ task.estado }}
+</p>
+
+<p>
+  Proyecto:
+  {{ task.project?.nombre }}
+
+</p>
+
+<div class="actions">
+
+<button
+  mat-raised-button
+  color="accent"
+  (click)="editar(task)"
+>
+
+Editar
+
+</button>
+
+<button
+  mat-raised-button
+  color="warn"
+  (click)="eliminar(task.id)"
+>
+
+Eliminar
+
+</button>
+
+</div>
+
+</mat-card>
+
+</div>
